@@ -1,0 +1,123 @@
+/* Fonte local para melhorar a legibilidade. */
+@font-face {
+  font-family: "Atkinson";
+  src: url("atkinson.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Cores usadas no site. */
+:root {
+  color-scheme: light;
+  --tinta: #0f2e35;      /* texto e fundo da abertura */
+  --papel: #ffffff;
+  --nevoa: #e9f3f1;      /* fundo do teste */
+  --destaque: #0b6358;       /* links e botões */
+  --marca-texto: #ffd24a;
+  --urgente: #a5212f;
+  --certo: #11653b;
+  --linha: #b9cfcb;
+}
+
+/* Tamanhos em rem acompanham os botões de ajuste de letra. */
+* { box-sizing: border-box; }
+html { font-size: 118%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--tinta);
+  background: var(--papel);
+  font-family: "Atkinson", Verdana, sans-serif;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+.limite { width: 100%; max-width: 60rem; margin: 0 auto; padding-left: 1.1rem; padding-right: 1.1rem; }
+section { padding-top: 3.5rem; padding-bottom: 3.5rem; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 7vw, 3.5rem); font-weight: 750; letter-spacing: -.025em; margin: 0 0 1.1rem; }
+h2 { font-size: clamp(1.7rem, 5vw, 2.3rem); font-weight: 700; letter-spacing: -.02em; margin: 0 0 .75rem; }
+p { max-width: 38rem; }
+a { color: var(--destaque); }
+
+:focus-visible { outline: 4px solid #d17b00; outline-offset: 3px; }
+/* O título do quiz recebe foco após cada mudança de tela. */
+#area-quiz h3:focus { outline: 3px solid var(--destaque); outline-offset: 4px; }
+.pular { position: absolute; left: -999rem; }
+.pular:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; z-index: 1; }
+
+/* Topo e navegação. */
+.topo { display: flex; flex-wrap: wrap; align-items: center; column-gap: 1.5rem; padding-top: .7rem; padding-bottom: .3rem; }
+.marca { margin-right: auto; font-size: 1.4rem; font-weight: 800; letter-spacing: -.02em; text-decoration: none; color: var(--tinta); }
+.letras { display: flex; gap: .4rem; }
+.letras button { min-width: 48px; min-height: 48px; font: inherit; font-weight: 700; color: var(--tinta); background: var(--nevoa); border: 0; border-radius: 12px; cursor: pointer; }
+.letras button:disabled { opacity: .55; cursor: not-allowed; }
+.menu { display: flex; flex-wrap: wrap; column-gap: 1.25rem; order: 3; width: 100%; }
+.menu a { display: flex; align-items: center; min-height: 48px; color: var(--tinta); font-weight: 600; text-decoration: none; }
+.menu a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+/* Abertura. */
+.abertura { color: #fff; background: var(--tinta); }
+.duas-colunas { display: grid; gap: 2.5rem; }
+.apoio { font-size: 1.2rem; margin: 0 0 1.6rem; }
+.exemplo { margin: 0; align-self: center; }
+.exemplo figcaption { margin-top: 1rem; }
+.mensagem {
+  margin: 0;
+  padding: 1.3rem 1.4rem;
+  color: var(--tinta);
+  background: #fff;
+  border-radius: 4px 22px 22px 22px;
+  font-size: 1.2rem;
+}
+mark { color: inherit; background: var(--marca-texto); padding: .05em .2em; border-radius: 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* Botões. */
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+.botao {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 56px; padding: .6rem 1.5rem;
+  font: inherit; font-weight: 700; text-decoration: none;
+  color: #fff; background: var(--destaque);
+  border: 2px solid transparent; border-radius: 14px; cursor: pointer;
+}
+.botao:hover { background: #084b43; }
+.claro { color: var(--tinta); background: var(--marca-texto); }
+.claro:hover { background: #ffe480; }
+.contorno { background: transparent; border-color: #fff; }
+.contorno:hover { color: var(--tinta); background: #fff; }
+
+/* Golpes comuns. */
+.lista-golpes { margin-top: 1.5rem; border-top: 2px solid var(--tinta); }
+details { border-bottom: 1px solid var(--linha); }
+summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.1rem 0; font-size: 1.15rem; font-weight: 650; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; flex: none; font-size: 1.8rem; line-height: 1; color: var(--destaque); }
+details[open] summary::after { content: "−"; }
+details p { margin: 0 0 1rem; }
+
+/* Teste. */
+.faixa { background: var(--nevoa); }
+#area-quiz { max-width: 38rem; }
+progress { display: block; width: 100%; height: 10px; margin: 1.5rem 0; appearance: none; border: 0; border-radius: 5px; overflow: hidden; background: var(--linha); }
+progress::-webkit-progress-bar { background: var(--linha); }
+progress::-webkit-progress-value { background: var(--destaque); }
+progress::-moz-progress-bar { background: var(--destaque); }
+#area-quiz h3 { margin: 0 0 .5rem; font-size: 1.3rem; }
+#area-quiz .mensagem { margin-bottom: 1.5rem; }
+.acertou h3 { color: var(--certo); }
+.errou h3 { color: var(--urgente); }
+
+/* Orientações após um golpe. */
+.socorro h2 { color: var(--urgente); }
+.passos { list-style: none; counter-reset: passo; margin: 2rem 0; padding: 0; max-width: 42rem; }
+.passos li { counter-increment: passo; position: relative; padding: 0 0 1.4rem 3.4rem; }
+.passos li::before { content: counter(passo); position: absolute; left: 0; top: -.35rem; font-size: 2.2rem; font-weight: 750; line-height: 1.2; color: var(--urgente); }
+
+footer { padding: 1.5rem 0; border-top: 1px solid var(--linha); font-size: .9rem; }
+
+/* Layout para telas largas. */
+@media (min-width: 60rem) {
+  .menu { order: 0; width: auto; }
+  .duas-colunas { grid-template-columns: 1.1fr 1fr; gap: 3.5rem; }
+  .mensagem { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
